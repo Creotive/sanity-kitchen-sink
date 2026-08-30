@@ -7,9 +7,9 @@ export { default as ctaPlug } from './ctaPlug'
 export { default as uiComponentRef } from './uiComponent'
 export { default as pricing } from './pricing'
 // Bauport platform sections
-export { default as projectShowcase } from './projectShowcase'
-export { default as serviceGrid } from './serviceGrid'
-export { default as contactBlock } from './contactBlock'
+export {default as projectShowcase} from './projectShowcase'
+export {default as serviceGrid} from './serviceGrid'
+export {default as contactBlock} from './contactBlock'
 /*
 export { default as cta } from './cta'
 export { default as generalArticle } from './article'

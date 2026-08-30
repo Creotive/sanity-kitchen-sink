@@ -8,19 +8,19 @@ export default {
       name: 'label',
       type: 'string',
       title: 'Bezeichnung',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'value',
       type: 'string',
       title: 'Wert',
-      validation: (Rule) => Rule.required(),
-    },
+      validation: Rule => Rule.required()
+    }
   ],
   preview: {
     select: {
       title: 'label',
-      subtitle: 'value',
-    },
-  },
+      subtitle: 'value'
+    }
+  }
 }

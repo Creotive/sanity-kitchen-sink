@@ -7,14 +7,14 @@ import {
   MdPerson as TeamIcon,
   MdWork as JobIcon,
   MdLabel as CategoryIcon,
-  MdViewList as AllIcon,
+  MdViewList as AllIcon
 } from 'react-icons/lib/md'
 
 import projectStatuses from '../../schemas/projectStatuses'
 
 // One list item per lifecycle status, derived from the same list the schema
 // validates against — adding a status in projectStatuses.js is enough.
-const projectsByStatus = projectStatuses.map(({ value, title }) =>
+const projectsByStatus = projectStatuses.map(({value, title}) =>
   S.listItem()
     .id(`projects-${value}`)
     .title(title)
@@ -24,7 +24,7 @@ const projectsByStatus = projectStatuses.map(({ value, title }) =>
         .title(title)
         .menuItems(S.documentTypeList('bauProject').getMenuItems())
         .filter('_type == "bauProject" && status == $status')
-        .params({ status: value })
+        .params({status: value})
     )
 )
 
@@ -35,7 +35,9 @@ const projects = S.listItem()
     S.list()
       .title('Bauprojekte')
       .items([
-        S.documentTypeListItem('bauProject').title('Alle Projekte').icon(AllIcon),
+        S.documentTypeListItem('bauProject')
+          .title('Alle Projekte')
+          .icon(AllIcon),
         S.listItem()
           .id('projects-featured')
           .title('Referenzprojekte')
@@ -56,14 +58,14 @@ const projects = S.listItem()
           .child(
             S.documentTypeList('projectCategory')
               .title('Projekte nach Kategorie')
-              .child((categoryId) =>
+              .child(categoryId =>
                 S.documentList()
                   .schemaType('bauProject')
                   .title('Projekte')
                   .filter('_type == "bauProject" && $categoryId in categories[]._ref')
-                  .params({ categoryId })
+                  .params({categoryId})
               )
-          ),
+          )
       ])
   )
 
@@ -76,12 +78,22 @@ const bauport = S.listItem()
       .items([
         projects,
         S.divider(),
-        S.documentTypeListItem('service').title('Leistungen').icon(ServiceIcon),
-        S.documentTypeListItem('location').title('Standorte').icon(LocationIcon),
-        S.documentTypeListItem('teamMember').title('Ansprechpartner').icon(TeamIcon),
-        S.documentTypeListItem('jobPosting').title('Stellenangebote').icon(JobIcon),
+        S.documentTypeListItem('service')
+          .title('Leistungen')
+          .icon(ServiceIcon),
+        S.documentTypeListItem('location')
+          .title('Standorte')
+          .icon(LocationIcon),
+        S.documentTypeListItem('teamMember')
+          .title('Ansprechpartner')
+          .icon(TeamIcon),
+        S.documentTypeListItem('jobPosting')
+          .title('Stellenangebote')
+          .icon(JobIcon),
         S.divider(),
-        S.documentTypeListItem('projectCategory').title('Projektkategorien').icon(CategoryIcon),
+        S.documentTypeListItem('projectCategory')
+          .title('Projektkategorien')
+          .icon(CategoryIcon)
       ])
   )
 

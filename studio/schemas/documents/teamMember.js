@@ -1,4 +1,4 @@
-import { MdPerson } from 'react-icons/lib/md'
+import {MdPerson} from 'react-icons/lib/md'
 
 export default {
   name: 'teamMember',
@@ -10,7 +10,7 @@ export default {
       name: 'name',
       type: 'string',
       title: 'Name',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'slug',
@@ -18,66 +18,66 @@ export default {
       title: 'Slug',
       options: {
         source: 'name',
-        maxLength: 96,
-      },
+        maxLength: 96
+      }
     },
     {
       name: 'role',
       type: 'string',
       title: 'Funktion',
-      description: 'z. B. Bauleiter, Projektleiterin, Geschäftsführung',
+      description: 'z. B. Bauleiter, Projektleiterin, Geschäftsführung'
     },
     {
       name: 'image',
       type: 'mainImage',
-      title: 'Foto',
+      title: 'Foto'
     },
     {
       name: 'contact',
       type: 'contactInfo',
-      title: 'Kontaktdaten',
+      title: 'Kontaktdaten'
     },
     {
       name: 'location',
       type: 'reference',
       title: 'Standort',
-      to: [{ type: 'location' }],
+      to: [{type: 'location'}]
     },
     {
       name: 'bio',
       type: 'bioPortableText',
-      title: 'Kurzprofil',
+      title: 'Kurzprofil'
     },
     {
       name: 'order',
       type: 'number',
       title: 'Sortierung',
-      description: 'Kleinere Zahlen erscheinen zuerst. Leer lassen für alphabetische Sortierung.',
-    },
+      description: 'Kleinere Zahlen erscheinen zuerst. Leer lassen für alphabetische Sortierung.'
+    }
   ],
   orderings: [
     {
       name: 'manualOrder',
       title: 'Manuelle Sortierung',
       by: [
-        { field: 'order', direction: 'asc' },
-        { field: 'name', direction: 'asc' },
-      ],
-    },
+        {field: 'order', direction: 'asc'},
+        {field: 'name', direction: 'asc'}
+      ]
+    }
   ],
   preview: {
     select: {
       title: 'name',
       role: 'role',
       city: 'location.title',
-      media: 'image',
+      media: 'image'
     },
-    prepare({ title, role, city, media }) {
+    prepare ({title, role, city, media}) {
       return {
         title,
         subtitle: [role, city].filter(Boolean).join(' · ') || undefined,
-        media,
+        media
       }
-    },
-  },
+    }
+  }
 }

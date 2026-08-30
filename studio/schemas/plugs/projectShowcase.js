@@ -1,4 +1,4 @@
-import { projectStatusList } from '../projectStatuses'
+import {projectStatusList} from '../projectStatuses'
 
 export default {
   type: 'object',
@@ -9,12 +9,12 @@ export default {
     {
       name: 'heading',
       type: 'string',
-      title: 'Überschrift',
+      title: 'Überschrift'
     },
     {
       name: 'intro',
       type: 'simpleBlockContent',
-      title: 'Einleitung',
+      title: 'Einleitung'
     },
     {
       name: 'mode',
@@ -22,12 +22,12 @@ export default {
       title: 'Auswahl',
       options: {
         list: [
-          { value: 'latest', title: 'Automatisch (neueste Projekte)' },
-          { value: 'featured', title: 'Automatisch (Referenzprojekte)' },
-          { value: 'selected', title: 'Handverlesen' },
+          {value: 'latest', title: 'Automatisch (neueste Projekte)'},
+          {value: 'featured', title: 'Automatisch (Referenzprojekte)'},
+          {value: 'selected', title: 'Handverlesen'}
         ],
-        layout: 'radio',
-      },
+        layout: 'radio'
+      }
     },
     {
       name: 'projects',
@@ -37,17 +37,17 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'bauProject' }],
-        },
+          to: [{type: 'bauProject'}]
+        }
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: Rule => Rule.unique()
     },
     {
       name: 'category',
       type: 'reference',
       title: 'Auf Kategorie einschränken',
       description: 'Nur relevant bei automatischer Auswahl',
-      to: [{ type: 'projectCategory' }],
+      to: [{type: 'projectCategory'}]
     },
     {
       name: 'status',
@@ -55,39 +55,39 @@ export default {
       title: 'Auf Status einschränken',
       description: 'Nur relevant bei automatischer Auswahl',
       options: {
-        list: projectStatusList,
-      },
+        list: projectStatusList
+      }
     },
     {
       name: 'limit',
       type: 'number',
       title: 'Maximale Anzahl',
       description: 'Nur relevant bei automatischer Auswahl. Standard: 6',
-      validation: (Rule) => Rule.min(1).max(24),
+      validation: Rule => Rule.min(1).max(24)
     },
     {
       name: 'cta',
       type: 'cta',
-      title: 'Call to action',
-    },
+      title: 'Call to action'
+    }
   ],
   preview: {
     select: {
       title: 'heading',
       mode: 'mode',
       disabled: 'disabled',
-      count: 'projects',
+      count: 'projects'
     },
-    prepare({ title, mode, disabled, count }) {
+    prepare ({title, mode, disabled, count}) {
       const modes = {
         latest: 'neueste',
         featured: 'Referenzen',
-        selected: `${(count || []).length} ausgewählt`,
+        selected: `${(count || []).length} ausgewählt`
       }
       return {
         title: `Projekte: ${disabled ? 'DEAKTIVIERT' : title || 'ohne Überschrift'}`,
-        subtitle: modes[mode],
+        subtitle: modes[mode]
       }
-    },
-  },
+    }
+  }
 }

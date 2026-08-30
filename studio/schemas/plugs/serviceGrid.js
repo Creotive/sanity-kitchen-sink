@@ -7,12 +7,12 @@ export default {
     {
       name: 'heading',
       type: 'string',
-      title: 'Überschrift',
+      title: 'Überschrift'
     },
     {
       name: 'intro',
       type: 'simpleBlockContent',
-      title: 'Einleitung',
+      title: 'Einleitung'
     },
     {
       name: 'services',
@@ -22,36 +22,36 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'service' }],
-        },
+          to: [{type: 'service'}]
+        }
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: Rule => Rule.unique()
     },
     {
       name: 'columns',
       type: 'number',
       title: 'Spalten',
       description: 'Spalten auf großen Bildschirmen. Standard: 3',
-      validation: (Rule) => Rule.min(2).max(4),
+      validation: Rule => Rule.min(2).max(4)
     },
     {
       name: 'cta',
       type: 'cta',
-      title: 'Call to action',
-    },
+      title: 'Call to action'
+    }
   ],
   preview: {
     select: {
       title: 'heading',
       disabled: 'disabled',
-      services: 'services',
+      services: 'services'
     },
-    prepare({ title, disabled, services }) {
+    prepare ({title, disabled, services}) {
       const count = (services || []).length
       return {
         title: `Leistungen: ${disabled ? 'DEAKTIVIERT' : title || 'ohne Überschrift'}`,
-        subtitle: count ? `${count} ausgewählt` : 'alle Leistungen',
+        subtitle: count ? `${count} ausgewählt` : 'alle Leistungen'
       }
-    },
-  },
+    }
+  }
 }

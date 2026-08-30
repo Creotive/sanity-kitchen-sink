@@ -1,4 +1,4 @@
-import { MdLocationOn } from 'react-icons/lib/md'
+import {MdLocationOn} from 'react-icons/lib/md'
 
 export default {
   name: 'location',
@@ -6,7 +6,7 @@ export default {
   title: 'Standort',
   icon: MdLocationOn,
   initialValue: {
-    isHeadquarters: false,
+    isHeadquarters: false
   },
   fields: [
     {
@@ -14,7 +14,7 @@ export default {
       type: 'string',
       title: 'Bezeichnung',
       description: 'z. B. „Niederlassung Köln“',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'slug',
@@ -22,51 +22,51 @@ export default {
       title: 'Slug',
       options: {
         source: 'title',
-        maxLength: 96,
-      },
+        maxLength: 96
+      }
     },
     {
       name: 'isHeadquarters',
       type: 'boolean',
       title: 'Hauptsitz',
-      description: 'Nur ein Standort sollte als Hauptsitz markiert sein',
+      description: 'Nur ein Standort sollte als Hauptsitz markiert sein'
     },
     {
       name: 'address',
       type: 'address',
-      title: 'Adresse',
+      title: 'Adresse'
     },
     {
       name: 'contact',
       type: 'contactInfo',
-      title: 'Kontaktdaten',
+      title: 'Kontaktdaten'
     },
     {
       name: 'openingHours',
       type: 'text',
       title: 'Öffnungszeiten',
       rows: 3,
-      description: 'Eine Zeile pro Eintrag, z. B. „Mo–Do 7:30–16:30“',
+      description: 'Eine Zeile pro Eintrag, z. B. „Mo–Do 7:30–16:30“'
     },
     {
       name: 'image',
       type: 'mainImage',
-      title: 'Bild',
-    },
+      title: 'Bild'
+    }
   ],
   preview: {
     select: {
       title: 'title',
       city: 'address.city',
       isHeadquarters: 'isHeadquarters',
-      media: 'image',
+      media: 'image'
     },
-    prepare({ title, city, isHeadquarters, media }) {
+    prepare ({title, city, isHeadquarters, media}) {
       return {
         title: isHeadquarters ? `${title} (Hauptsitz)` : title,
         subtitle: city,
-        media,
+        media
       }
-    },
-  },
+    }
+  }
 }

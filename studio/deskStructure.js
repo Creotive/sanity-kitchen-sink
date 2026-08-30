@@ -22,7 +22,7 @@ const structuredDocTypes = [
   'service',
   'location',
   'teamMember',
-  'jobPosting',
+  'jobPosting'
 ]
 
 const hiddenDocTypes = (listItem) => !structuredDocTypes.includes(listItem.getId())

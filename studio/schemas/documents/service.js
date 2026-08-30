@@ -1,4 +1,4 @@
-import { MdBuild } from 'react-icons/lib/md'
+import {MdBuild} from 'react-icons/lib/md'
 
 export default {
   name: 'service',
@@ -10,7 +10,7 @@ export default {
       name: 'title',
       type: 'string',
       title: 'Titel',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'slug',
@@ -18,9 +18,9 @@ export default {
       title: 'Slug',
       options: {
         source: 'title',
-        maxLength: 96,
+        maxLength: 96
       },
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'summary',
@@ -28,17 +28,17 @@ export default {
       title: 'Kurzbeschreibung',
       rows: 3,
       description: 'Erscheint in Übersichten und Teasern. Zwei bis drei Sätze.',
-      validation: (Rule) => Rule.max(300),
+      validation: Rule => Rule.max(300)
     },
     {
       name: 'mainImage',
       type: 'mainImage',
-      title: 'Hauptbild',
+      title: 'Hauptbild'
     },
     {
       name: 'body',
       type: 'bodyPortableText',
-      title: 'Beschreibung',
+      title: 'Beschreibung'
     },
     {
       name: 'categories',
@@ -48,38 +48,38 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'projectCategory' }],
-        },
-      ],
+          to: [{type: 'projectCategory'}]
+        }
+      ]
     },
     {
       name: 'contact',
       type: 'reference',
       title: 'Ansprechpartner',
-      to: [{ type: 'teamMember' }],
+      to: [{type: 'teamMember'}]
     },
     {
       name: 'order',
       type: 'number',
       title: 'Sortierung',
-      description: 'Kleinere Zahlen erscheinen zuerst. Leer lassen für alphabetische Sortierung.',
-    },
+      description: 'Kleinere Zahlen erscheinen zuerst. Leer lassen für alphabetische Sortierung.'
+    }
   ],
   orderings: [
     {
       name: 'manualOrder',
       title: 'Manuelle Sortierung',
       by: [
-        { field: 'order', direction: 'asc' },
-        { field: 'title', direction: 'asc' },
-      ],
-    },
+        {field: 'order', direction: 'asc'},
+        {field: 'title', direction: 'asc'}
+      ]
+    }
   ],
   preview: {
     select: {
       title: 'title',
       subtitle: 'summary',
-      media: 'mainImage',
-    },
-  },
+      media: 'mainImage'
+    }
+  }
 }

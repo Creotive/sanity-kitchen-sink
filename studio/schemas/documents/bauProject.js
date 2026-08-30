@@ -1,5 +1,5 @@
-import { MdDomain } from 'react-icons/lib/md'
-import { projectStatusList, projectStatusTitles } from '../projectStatuses'
+import {MdDomain} from 'react-icons/lib/md'
+import {projectStatusList, projectStatusTitles} from '../projectStatuses'
 
 export default {
   name: 'bauProject',
@@ -8,26 +8,26 @@ export default {
   icon: MdDomain,
   initialValue: {
     status: 'planning',
-    featured: false,
+    featured: false
   },
   fieldsets: [
     {
       name: 'schedule',
       title: 'Zeitraum',
-      options: { collapsible: true, collapsed: false },
+      options: {collapsible: true, collapsed: false}
     },
     {
       name: 'client',
       title: 'Bauherr',
-      options: { collapsible: true, collapsed: true },
-    },
+      options: {collapsible: true, collapsed: true}
+    }
   ],
   fields: [
     {
       name: 'title',
       type: 'string',
       title: 'Projektname',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'slug',
@@ -36,9 +36,9 @@ export default {
       description: 'Bildet den Pfad unter /projekte/',
       options: {
         source: 'title',
-        maxLength: 96,
+        maxLength: 96
       },
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'status',
@@ -46,15 +46,15 @@ export default {
       title: 'Status',
       options: {
         list: projectStatusList,
-        layout: 'radio',
+        layout: 'radio'
       },
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'featured',
       type: 'boolean',
       title: 'Referenzprojekt',
-      description: 'Wird auf der Startseite und in Referenz-Modulen bevorzugt ausgespielt',
+      description: 'Wird auf der Startseite und in Referenz-Modulen bevorzugt ausgespielt'
     },
     {
       name: 'categories',
@@ -63,10 +63,10 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'projectCategory' }],
-        },
+          to: [{type: 'projectCategory'}]
+        }
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: Rule => Rule.unique()
     },
     {
       name: 'services',
@@ -75,21 +75,21 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'service' }],
-        },
+          to: [{type: 'service'}]
+        }
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: Rule => Rule.unique()
     },
     {
       name: 'address',
       type: 'address',
-      title: 'Bauort',
+      title: 'Bauort'
     },
     {
       name: 'startedAt',
       type: 'date',
       title: 'Baubeginn',
-      fieldset: 'schedule',
+      fieldset: 'schedule'
     },
     {
       name: 'completedAt',
@@ -97,7 +97,7 @@ export default {
       title: 'Fertigstellung',
       fieldset: 'schedule',
       description: 'Bei laufenden Projekten das geplante Datum eintragen',
-      validation: (Rule) =>
+      validation: Rule =>
         Rule.custom((completedAt, context) => {
           // `context` is only supplied by newer validation APIs — degrade to
           // "no cross-field check" rather than throwing on older Studio builds.
@@ -106,26 +106,26 @@ export default {
             return true
           }
           return completedAt >= startedAt ? true : 'Fertigstellung liegt vor dem Baubeginn'
-        }),
+        })
     },
     {
       name: 'clientName',
       type: 'string',
       title: 'Bauherr',
-      fieldset: 'client',
+      fieldset: 'client'
     },
     {
       name: 'clientLogo',
       type: 'image',
       title: 'Logo des Bauherrn',
       fieldset: 'client',
-      options: { hotspot: false },
+      options: {hotspot: false}
     },
     {
       name: 'projectLead',
       type: 'reference',
       title: 'Projektleitung',
-      to: [{ type: 'teamMember' }],
+      to: [{type: 'teamMember'}]
     },
     {
       name: 'team',
@@ -134,64 +134,64 @@ export default {
       of: [
         {
           type: 'reference',
-          to: [{ type: 'teamMember' }],
-        },
+          to: [{type: 'teamMember'}]
+        }
       ],
-      validation: (Rule) => Rule.unique(),
+      validation: Rule => Rule.unique()
     },
     {
       name: 'keyFacts',
       type: 'array',
       title: 'Kennzahlen',
       description: 'Bauvolumen, Grundfläche, Bauzeit und andere Eckdaten',
-      of: [{ type: 'keyFact' }],
+      of: [{type: 'keyFact'}]
     },
     {
       name: 'mainImage',
       type: 'mainImage',
-      title: 'Hauptbild',
+      title: 'Hauptbild'
     },
     {
       name: 'gallery',
       type: 'array',
       title: 'Bildergalerie',
-      of: [{ type: 'mainImage' }],
-      options: { layout: 'grid' },
+      of: [{type: 'mainImage'}],
+      options: {layout: 'grid'}
     },
     {
       name: 'excerpt',
       type: 'excerptPortableText',
       title: 'Kurzbeschreibung',
-      description: 'Erscheint in der Projektübersicht und beim Teilen in sozialen Medien',
+      description: 'Erscheint in der Projektübersicht und beim Teilen in sozialen Medien'
     },
     {
       name: 'body',
       type: 'bodyPortableText',
-      title: 'Projektbeschreibung',
-    },
+      title: 'Projektbeschreibung'
+    }
   ],
   orderings: [
     {
       name: 'completedAtDesc',
       title: 'Fertigstellung neu→alt',
       by: [
-        { field: 'completedAt', direction: 'desc' },
-        { field: 'title', direction: 'asc' },
-      ],
+        {field: 'completedAt', direction: 'desc'},
+        {field: 'title', direction: 'asc'}
+      ]
     },
     {
       name: 'startedAtDesc',
       title: 'Baubeginn neu→alt',
       by: [
-        { field: 'startedAt', direction: 'desc' },
-        { field: 'title', direction: 'asc' },
-      ],
+        {field: 'startedAt', direction: 'desc'},
+        {field: 'title', direction: 'asc'}
+      ]
     },
     {
       name: 'titleAsc',
       title: 'Projektname A→Z',
-      by: [{ field: 'title', direction: 'asc' }],
-    },
+      by: [{field: 'title', direction: 'asc'}]
+    }
   ],
   preview: {
     select: {
@@ -199,15 +199,15 @@ export default {
       status: 'status',
       city: 'address.city',
       featured: 'featured',
-      media: 'mainImage',
+      media: 'mainImage'
     },
-    prepare({ title, status, city, featured, media }) {
+    prepare ({title, status, city, featured, media}) {
       const subtitle = [projectStatusTitles[status], city].filter(Boolean).join(' · ')
       return {
         title: featured ? `★ ${title}` : title,
         subtitle: subtitle || undefined,
-        media,
+        media
       }
-    },
-  },
+    }
+  }
 }

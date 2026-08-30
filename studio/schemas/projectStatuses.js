@@ -2,20 +2,20 @@
 // Imported by the bauProject schema and by the desk structure so that the
 // status filters in the Studio can never drift from the allowed values.
 export const projectStatuses = [
-  { value: 'planning', title: 'In Planung' },
-  { value: 'approved', title: 'Genehmigt' },
-  { value: 'construction', title: 'Im Bau' },
-  { value: 'completed', title: 'Fertiggestellt' },
-  { value: 'onHold', title: 'Ruhend' },
+  {value: 'planning', title: 'In Planung'},
+  {value: 'approved', title: 'Genehmigt'},
+  {value: 'construction', title: 'Im Bau'},
+  {value: 'completed', title: 'Fertiggestellt'},
+  {value: 'onHold', title: 'Ruhend'}
 ]
 
-export const projectStatusList = projectStatuses.map(({ value, title }) => ({
+export const projectStatusList = projectStatuses.map(({value, title}) => ({
   value,
-  title,
+  title
 }))
 
 export const projectStatusTitles = projectStatuses.reduce(
-  (acc, { value, title }) => ({ ...acc, [value]: title }),
+  (acc, {value, title}) => ({...acc, [value]: title}),
   {}
 )
 

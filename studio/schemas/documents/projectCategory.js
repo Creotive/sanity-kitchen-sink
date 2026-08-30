@@ -1,4 +1,4 @@
-import { MdLabel } from 'react-icons/lib/md'
+import {MdLabel} from 'react-icons/lib/md'
 
 export default {
   name: 'projectCategory',
@@ -11,7 +11,7 @@ export default {
       name: 'title',
       type: 'string',
       title: 'Titel',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'slug',
@@ -20,21 +20,21 @@ export default {
       description: 'Wird für die Filter-URLs der Projektübersicht verwendet',
       options: {
         source: 'title',
-        maxLength: 96,
+        maxLength: 96
       },
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required()
     },
     {
       name: 'description',
       type: 'text',
       title: 'Beschreibung',
-      rows: 3,
-    },
+      rows: 3
+    }
   ],
   preview: {
     select: {
       title: 'title',
-      subtitle: 'slug.current',
-    },
-  },
+      subtitle: 'slug.current'
+    }
+  }
 }

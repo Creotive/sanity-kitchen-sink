@@ -14,6 +14,14 @@ import page from './documents/page'
 import siteSettings from './documents/siteSettings'
 import route from './documents/route'
 
+// Bauport platform documents
+import bauProject from './documents/bauProject'
+import projectCategory from './documents/projectCategory'
+import service from './documents/service'
+import location from './documents/location'
+import teamMember from './documents/teamMember'
+import jobPosting from './documents/jobPosting'
+
 import experiment from './objects/experiment'
 import simpleBlockContent from './objects/simpleBlockContent'
 
@@ -31,6 +39,11 @@ import link from './objects/link'
 import variation from './objects/variation'
 import openGraph from './objects/openGraph'
 import latex from './latex'
+
+// Bauport platform objects
+import address from './objects/address'
+import contactInfo from './objects/contactInfo'
+import keyFact from './objects/keyFact'
 
 const allPlugs = Object.values(plugs).map((plug) => {
   return { ...plug, fields: plugDefaultFields.concat(plug.fields) }
@@ -62,6 +75,16 @@ export default createSchema({
       videoEmbed,
       bodyPortableText,
       excerptPortableText,
+      // Bauport platform
+      address,
+      contactInfo,
+      keyFact,
+      projectCategory,
+      service,
+      location,
+      teamMember,
+      jobPosting,
+      bauProject,
     ])
     .concat(allPlugs),
 })

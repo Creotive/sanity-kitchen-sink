@@ -1,5 +1,10 @@
 import {projectStatusList} from '../projectStatuses'
 
+// This Studio version supports `initialValue` on documents only, so a new
+// section starts without a stored limit. An empty limit means this value, and
+// consumers have to apply it, e.g. `coalesce(limit, 6)` in GROQ.
+const DEFAULT_LIMIT = 6
+
 export default {
   type: 'object',
   name: 'projectShowcase',
@@ -62,8 +67,12 @@ export default {
       name: 'limit',
       type: 'number',
       title: 'Maximale Anzahl',
-      description: 'Nur relevant bei automatischer Auswahl. Standard: 6',
-      validation: Rule => Rule.min(1).max(24)
+      description: `Nur relevant bei automatischer Auswahl. Leer lassen für den Standard (${DEFAULT_LIMIT})`,
+      placeholder: String(DEFAULT_LIMIT),
+      validation: Rule =>
+        Rule.integer()
+          .min(1)
+          .max(24)
     },
     {
       name: 'cta',

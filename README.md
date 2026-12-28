@@ -39,6 +39,13 @@ Technologies:
    - Your frontend should be running on [http://localhost:8000](http://localhost:8000)
 4. `npm run build` to build to production locally
 
+### Studio on Node 17 and later
+
+`npm run dev` and `npm run build` in `studio/` go through `studio/scripts/sanity.js`,
+which sets `--openssl-legacy-provider` where Node needs it for webpack 4. If you
+call the CLI directly for a command that bundles the Studio, set it yourself:
+`NODE_OPTIONS=--openssl-legacy-provider npx sanity deploy`.
+
 ## Enable real-time content preview on development
 
 1. Go to your [project’s API settings on manage.sanity.io](https://manage.sanity.io/projects/zl2az8ui/settings/api) and create a token with read rights.
@@ -83,7 +90,15 @@ sections in `studio/schemas/documents/page.js` and get the shared `disabled`
 flag from `_plugDefaultFields` like every other plug.
 
 `projectShowcase` supports three selection modes — newest, featured, or a
-hand-picked list — with optional category and status constraints.
+hand-picked list — with optional category and status constraints. An empty
+`limit` means 6. This Studio version cannot prefill fields of a section, so the
+frontend has to apply that default (`coalesce(limit, 6)`).
+
+### Headquarters
+
+Only one `location` can be marked as headquarters. The check looks at drafts and
+published versions of all other locations, so to move the headquarters, unmark
+and publish the old location first.
 
 ### Project lifecycle
 

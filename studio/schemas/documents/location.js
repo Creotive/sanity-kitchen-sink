@@ -1,4 +1,5 @@
 import {MdLocationOn} from 'react-icons/lib/md'
+import validateSingleHeadquarters from '../validateSingleHeadquarters'
 
 export default {
   name: 'location',
@@ -29,7 +30,8 @@ export default {
       name: 'isHeadquarters',
       type: 'boolean',
       title: 'Hauptsitz',
-      description: 'Nur ein Standort sollte als Hauptsitz markiert sein'
+      description: 'Nur ein Standort kann als Hauptsitz markiert sein',
+      validation: Rule => Rule.custom(validateSingleHeadquarters)
     },
     {
       name: 'address',

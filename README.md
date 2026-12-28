@@ -39,6 +39,13 @@ Technologies:
    - Your frontend should be running on [http://localhost:8000](http://localhost:8000)
 4. `npm run build` to build to production locally
 
+### Studio on Node 17 and later
+
+`npm run dev` and `npm run build` in `studio/` go through `studio/scripts/sanity.js`,
+which sets `--openssl-legacy-provider` where Node needs it for webpack 4. If you
+call the CLI directly for a command that bundles the Studio, set it yourself:
+`NODE_OPTIONS=--openssl-legacy-provider npx sanity deploy`.
+
 ## Enable real-time content preview on development
 
 1. Go to your [project’s API settings on manage.sanity.io](https://manage.sanity.io/projects/zl2az8ui/settings/api) and create a token with read rights.
@@ -56,6 +63,63 @@ The easiest way would be to utilize [Gatsby Cloud](https://www.gatsbyjs.com/dash
 For the 'Web preview' tabs in the Studio editors to work with a remote live preview instance, please remember to update the `baseUrl` value in `studio/resolvePreviewUrl.js`.
 
 Should you want to host Gatsby in live preview yourself we have also included a Dockerfile and (.dockerignore) as a starting point in the web/ folder. Deploying that container is outside the scope of this example. There are many guides online on how to do that.
+
+## Bauport platform layer
+
+On top of the Kitchen Sink demo content this repository carries a content model
+for Bauport, a construction portal. It lives alongside the demo types rather
+than replacing them, so the original page builder keeps working.
+
+### Documents
+
+| Type              | Studio title      | Purpose                                              |
+| ----------------- | ----------------- | ---------------------------------------------------- |
+| `bauProject`      | Bauprojekt        | Central entity: status, categories, services, site, schedule, key facts, gallery |
+| `service`         | Leistung          | Offered services, orderable, optional contact person  |
+| `location`        | Standort          | Branches with address, geopoint, contact, opening hours |
+| `teamMember`      | Ansprechpartner   | Contacts, referenced by projects, services and jobs   |
+| `jobPosting`      | Stellenangebot    | Career postings with employment type and deadline     |
+| `projectCategory` | Projektkategorie  | Trades / project types used to filter projects        |
+
+Shared objects: `address` (incl. `geopoint`), `contactInfo`, `keyFact`.
+
+### Page builder sections
+
+`projectShowcase`, `serviceGrid` and `contactBlock` are registered as page
+sections in `studio/schemas/documents/page.js` and get the shared `disabled`
+flag from `_plugDefaultFields` like every other plug.
+
+`projectShowcase` supports three selection modes — newest, featured, or a
+hand-picked list — with optional category and status constraints. An empty
+`limit` means 6. This Studio version cannot prefill fields of a section, so the
+frontend has to apply that default (`coalesce(limit, 6)`).
+
+### Headquarters
+
+Only one `location` can be marked as headquarters. The check looks at drafts and
+published versions of all other locations, so to move the headquarters, unmark
+and publish the old location first.
+
+### Project lifecycle
+
+`studio/schemas/projectStatuses.js` is the single source of truth for the
+project status. The schema's option list, the preview subtitle and the desk
+structure's per-status filters all derive from it, so adding a status there is
+enough to surface it everywhere.
+
+### Desk structure
+
+`studio/src/structure/bauport.js` adds a **Bauport** section: projects grouped
+by status, by category and by featured flag, plus lists for services,
+locations, contacts, job postings and categories. The types are added to
+`structuredDocTypes` in `deskStructure.js` so they are not listed twice.
+
+### Not wired up yet
+
+The Gatsby frontend does not render the new sections or project routes yet, and
+`studio/resolvePreviewUrl.js` deliberately still returns `null` for the new
+types — attaching a web preview before `/projekte/` exists would only produce
+404s in the editor.
 
 ## Deploy changes
 
